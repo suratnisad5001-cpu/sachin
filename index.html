@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanhiya Verma - Freelancing Electronics Products</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #232f3e;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .search-bar {
+            display: flex;
+            flex-grow: 1;
+            max-width: 600px;
+            margin: 0 20px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .search-bar button {
+            padding: 8px 12px;
+            background-color: #febd69;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 400px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        input, button {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        #product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .product {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 250px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            animation: slideIn 0.5s ease-out;
+            transition: transform 0.3s;
+            perspective: 1000px;
+        }
+
+        .product:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .product:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .flip-card-front {
+            background-color: white;
+        }
+
+        .flip-card-back {
+            background-color: #f8f9fa;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .colors {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .color-option {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .color-option:hover {
+            transform: scale(1.2);
+        }
+
+        .add-to-cart {
+            background-color: #ff9900;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .add-to-cart:hover {
+            background-color: #e68900;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kanhiya Verma</h1>
+        <div class="search-bar">
+            <input type="text" placeholder="Search products...">
+            <button>Search</button>
+        </div>
+        <div>Account</div>
+    </header>
+
+    <main>
+        <section id="add-product">
+            <h2>Add a New Product</h2>
+            <form id="product-form">
+                <label for="product-name">Product Name:</label>
+                <input type="text" id="product-name" required>
+                
+                <label for="product-price">Price (Random if left blank):</label>
+                <input type="number" id="product-price" placeholder="Leave blank for random">
+                
+                <label for="product-colors">Colors (comma-separated):</label>
+                <input type="text" id="product-colors" placeholder="e.g., Red, Blue, Green" required>
+                
+                <button type="submit">Add Product</button>
+            </form>
+        </section>
+
+        <section id="products">
+            <h2>Available Products</h2>
+            <div id="product-list">
+                <!-- Sample products will be added here -->
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const productForm = document.getElementById('product-form');
+            const productList = document.getElementById('product-list');
+
+            // Expanded sample products with more electronics items
+            const sampleProducts = [
+                { name: 'Wireless Headphones', price: Math.floor(Math.random() * 100) + 50, colors: ['Red', 'Blue', 'Black'], image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=250&h=150&fit=crop' },
+                { name: 'Smartphone Charger', price: Math.floor(Math.random() * 50) + 20, colors: ['White', 'Gray'], image: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=250&h=150&fit=crop' },
+                { name: 'Bluetooth Speaker', price: Math.floor(Math.random() * 150) + 100, colors: ['Green', 'Purple', 'Yellow'], image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=250&h=150&fit=crop' },
+                { name: 'Laptop', price: Math.floor(Math.random() * 500) + 300, colors: ['Silver', 'Black', 'White'], image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=250&h=150&fit=crop' },
+                { name: 'Tablet', price: Math.floor(Math.random() * 300) + 200, colors: ['Blue', 'Gold', 'Black'], image: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=250&h=150&fit=crop' },
+                { name: 'Smartwatch', price: Math.floor(Math.random() * 200) + 150, colors: ['Black', 'Silver', 'Rose Gold'], image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=250&h=150&fit=crop' },
+                { name: 'Mechanical Keyboard', price: Math.floor(Math.random() * 100) + 80, colors: ['Black', 'White', 'RGB'], image: 'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=250&h=150&fit=crop' },
+                { name: 'Wireless Mouse', price: Math.floor(Math.random() * 50) + 30, colors: ['Black', 'White', 'Gray'], image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=250&h=150&fit=crop' },
+                { name: 'Monitor', price: Math.floor(Math.random() * 300) + 150, colors: ['Black', 'Silver'], image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=250&h=150&fit=crop' },
+                { name: 'Wireless Earbuds', price: Math.floor(Math.random() * 100) + 50, colors: ['White', 'Black', 'Blue'], image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=250&h=150&fit=crop' },
+                { name: 'Power Bank', price: Math.floor(Math.random() * 50) + 20, colors: ['Black', 'White', 'Red'], image: 'https://images.unsplash.com/photo-1609594040430-20d8953392e6?w=250&h=150&fit=crop' },
+                { name: 'Webcam', price: Math.floor(Math.random() * 80) + 40, colors: ['Black', 'White'], image: 'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=250&h=150&fit=crop' },
+                { name: 'Router', price: Math.floor(Math.random() * 100) + 50, colors: ['Black', 'White'], image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=250&h=150&fit=crop' }
+            ];
+
+            // Function to render a product with flip card
+            function renderProduct(product) {
+                const productDiv = document.createElement('div');
+                productDiv.className = 'product';
+
+                const flipInner = document.createElement('div');
+                flipInner.className = 'flip-card-inner';
+
+                // Front of card
+                const front = document.createElement('div');
+                front.className = 'flip-card-front';
+
+                const img = document.createElement('img');
+                img.src = product.image || `https://picsum.photos/250/150?random=${Math.random()}`;
+                img.alt = product.name;
+
+                const name = document.createElement('h3');
+                name.textContent = product.name;
+
+                const price = document.createElement('p');
+                price.textContent = `Price: $${product.price}`;
+
+                const colorsDiv = document.createElement('div');
+                colorsDiv.className = 'colors';
+                product.colors.forEach(color => {
+                    const colorDiv = document.createElement('div');
+                    colorDiv.className = 'color-option';
+                    colorDiv.style.backgroundColor = color.toLowerCase();
+                    colorDiv.title = color;
+                    colorsDiv.appendChild(colorDiv);
+                });
+
+                front.appendChild(img);
+                front.appendChild(name);
+                front.appendChild(price);
+                front.appendChild(colorsDiv);
+
+                // Back of card
+                const back = document.createElement('div');
+                back.className = 'flip-card-back';
+
+                const backName = document.createElement('h3');
+                backName.textContent = product.name;
+
+                const backPrice = document.createElement('p');
+                backPrice.textContent = `Price: $${product.price}`;
+
+                const addToCart = document.createElement('button');
+                addToCart.className = 'add-to-cart';
+                addToCart.textContent = 'Add to Cart';
+
+                back.appendChild(backName);
+                back.appendChild(backPrice);
+                back.appendChild(addToCart);
+
+                flipInner.appendChild(front);
+                flipInner.appendChild(back);
+                productDiv.appendChild(flipInner);
+
+                productList.appendChild(productDiv);
+            }
+
+            // Load sample products
+            sampleProducts.forEach(renderProduct);
+
+            // Handle form submission
+            productForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('product-name').value;
+                const priceInput = document.getElementById('product-price').value;
+                const price = priceInput ? parseFloat(priceInput) : Math.floor(Math.random() * 200) + 10;
+                const colors = document.getElementById('product-colors').value.split(',').map(c => c.trim());
+
+                const newProduct = { name, price, colors, image: `https://picsum.photos/250/150?random=${Math.random()}` };
+                renderProduct(newProduct);
+
+                // Reset form
+                productForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
